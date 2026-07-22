@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">deskpad</string>
+    <string name="accessibility_service_description">Controla con gestos y teclado las apps del display externo mientras usas el modo escritorio.</string>
+</resources>
+

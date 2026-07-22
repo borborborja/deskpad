@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+.avd/
+local.properties
+build/
+app/build/
+*.iml
+
+# Local Codex project context and generated previews
+AGENTS.md
+sources/
+artifacts/
