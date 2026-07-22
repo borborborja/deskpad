@@ -12,8 +12,27 @@ android {
         applicationId = "com.deskpad.app"
         minSdk = 30
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
+    }
+
+    val releaseKeystorePath = providers.environmentVariable("DESKPAD_KEYSTORE_PATH")
+    if (releaseKeystorePath.isPresent) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(releaseKeystorePath.get())
+                storePassword = providers.environmentVariable("DESKPAD_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("DESKPAD_KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("DESKPAD_KEY_PASSWORD").get()
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
+        }
     }
 
     buildFeatures {
